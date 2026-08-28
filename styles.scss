@@ -1,0 +1,212 @@
+/*-- scss:defaults --*/
+
+// ─────────────────────────────────────────────────────────────
+//  Type — an editorial voice (Newsreader) over a technical body
+//  (IBM Plex Sans) with a mono utility face (IBM Plex Mono).
+// ─────────────────────────────────────────────────────────────
+$font-family-sans-serif: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !default;
+$font-family-monospace:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !default;
+$headings-font-family:   "Newsreader", Georgia, "Times New Roman", serif !default;
+
+// ─────────────────────────────────────────────────────────────
+//  Palette — "signal & baseline"
+//    ink on warm paper, one marigold highlighter accent,
+//    a scholarly blue for links.
+// ─────────────────────────────────────────────────────────────
+// !default lets styles-dark.scss override these (Quarto emits its
+// defaults first, so its hard assignments win over these).
+$paper:       #fbfaf8 !default;
+$ink:         #17181b !default;
+$muted:       #6b6e76 !default;
+$accent:      #e0a500 !default;   // marigold — the highlighter
+$accent-2:    #1f3a5f !default;   // scholarly ink-blue
+$hairline:    #e7e3da !default;
+$card-bg:     #ffffff !default;
+$highlight-text: #17181b !default; // text sitting on a full highlight
+
+// Bootstrap overrides
+$body-bg:           $paper !default;
+$body-color:        $ink !default;
+$link-color:        $accent-2 !default;
+$link-hover-color:  $ink !default;
+$border-color:      $hairline !default;
+$navbar-bg:         $paper !default;
+$navbar-fg:         $ink !default;
+$headings-font-weight: 500 !default;
+$border-radius:     0.3rem !default;
+$code-color:        #b34a2b !default;
+$code-bg:           rgba($accent, 0.10) !default;
+$blockquote-border-color: $accent !default;
+
+/*-- scss:rules --*/
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap');
+
+body {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .quarto-title h1.title {
+  font-family: $headings-font-family;
+  letter-spacing: -0.011em;
+  line-height: 1.16;
+}
+h1, .quarto-title h1.title { font-weight: 600; }
+h2 { margin-top: 2.4rem; }
+
+// ── Signature: monospace "field label" eyebrows ───────────────
+.eyebrow, .eyebrow p {
+  font-family: $font-family-monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $accent-2;
+  margin-bottom: 0.35rem;
+}
+.eyebrow::before {
+  content: "// ";
+  color: $accent;
+}
+
+// ── Links: annotation-style highlighter underline ─────────────
+main p a, main li a, .about-entity .about-link + p a {
+  color: $accent-2;
+  text-decoration: none;
+  background-image: linear-gradient(rgba($accent, 0.45), rgba($accent, 0.45));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.13em;
+  transition: background-size 0.18s ease, color 0.18s ease;
+}
+main p a:hover, main li a:hover {
+  background-size: 100% 100%;
+  color: $highlight-text;
+}
+
+// ── Navbar ────────────────────────────────────────────────────
+.navbar {
+  border-bottom: 1px solid $hairline;
+  font-family: $font-family-monospace;
+  font-size: 0.86rem;
+}
+.navbar-brand {
+  font-family: $headings-font-family !important;
+  font-weight: 600;
+  font-size: 1.2rem !important;
+  letter-spacing: -0.01em;
+}
+.navbar .nav-link { letter-spacing: 0.015em; }
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  box-shadow: inset 0 -2px 0 $accent;
+}
+
+// ── Blockquote as a pull-quote ────────────────────────────────
+blockquote, .blockquote {
+  border-left: 3px solid $accent;
+  padding-left: 1.1rem;
+  color: $muted;
+  font-family: $headings-font-family;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+// ── Cards / listing grid ──────────────────────────────────────
+.card {
+  border: 1px solid $hairline;
+  background: $card-bg;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+}
+.quarto-grid-item .card-title {
+  font-family: $headings-font-family;
+  font-weight: 600;
+}
+.listing-category, .quarto-category {
+  font-family: $font-family-monospace !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-color: $hairline !important;
+  color: $muted !important;
+}
+.listing-category:hover { color: $ink !important; }
+
+// Category filter buttons on listing pages
+.quarto-listing-category .category {
+  font-family: $font-family-monospace;
+  font-size: 0.8rem;
+}
+.quarto-listing-category .category.active { color: $accent-2; }
+
+// ── About / hero (trestles) ───────────────────────────────────
+.quarto-about-trestles .about-entity .about-image {
+  border-radius: 0.5rem;
+}
+.quarto-about-trestles .about-entity .about-link {
+  border: 1px solid $hairline;
+  color: $ink;
+  font-family: $font-family-monospace;
+  font-size: 0.82rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.quarto-about-trestles .about-entity .about-link:hover {
+  border-color: $accent;
+  color: $accent-2;
+}
+.about-contents .subtitle,
+.quarto-title .subtitle {
+  color: $muted;
+  font-family: $font-family-monospace;
+  font-size: 0.95rem;
+}
+
+// ── Section divider helper (use with ::: {.section-rule} ) ────
+.section-rule {
+  margin-top: 1rem;
+  padding-top: 2.2rem;
+}
+
+// ── A "currently" / stat trio helper ──────────────────────────
+.now-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.now-grid > div {
+  border: 1px solid $hairline;
+  border-radius: $border-radius;
+  padding: 1rem 1.1rem;
+  background: $card-bg;
+}
+.now-grid .label {
+  font-family: $font-family-monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-2;
+}
+
+// ── Footer ────────────────────────────────────────────────────
+.nav-footer {
+  border-top: 1px solid $hairline;
+  font-family: $font-family-monospace;
+  font-size: 0.78rem;
+  color: $muted;
+}
+.nav-footer a { color: $muted; }
+.nav-footer a:hover { color: $ink; }
+
+// ── Inline code ───────────────────────────────────────────────
+code:not(.sourceCode), p code, li code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}

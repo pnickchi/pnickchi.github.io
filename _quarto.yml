@@ -1,0 +1,57 @@
+project:
+  type: website
+  render:
+    - index.qmd
+
+website:
+  title: "Payman Nickchi"
+  description: "Statistician, Data Scientist, and Research Programmer."
+  site-url: "https://pnickchi.github.io"
+  favicon: assets/favicon.svg
+  open-graph: true
+  reader-mode: false
+
+  navbar:
+    pinned: true
+    logo: ""
+    left:
+      - href: "#about"
+        text: About
+      - href: "#teaching"
+        text: Teaching
+      - href: "#publications"
+        text: Publications
+
+    right:
+      - icon: github
+        href: https://github.com/pnickchi
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/payman-nickchi/
+        aria-label: LinkedIn
+      - icon: envelope
+        href: mailto:paymanDOTnickchiATproton.me
+        aria-label: Email
+
+  page-footer:
+    border: true
+    left: "&copy; 2026 Payman Nickchi &middot; some rights reserved"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [cosmo, styles.scss, styles-dark.scss]
+    toc: true
+    toc-depth: 3
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    grid:
+      body-width: 820px
+    code-copy: true
+    code-overflow: wrap
+
+execute:
+  freeze: auto

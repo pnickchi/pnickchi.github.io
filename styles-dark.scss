@@ -1,0 +1,23 @@
+/*-- scss:defaults --*/
+
+// Dark palette. Rules live in styles.scss and reference these
+// variables, so flipping the values here re-skins the whole site.
+$paper:       #14151a;
+$ink:         #ececea;
+$muted:       #9a9da5;
+$accent:      #f2b705;   // brighter marigold for dark ground
+$accent-2:    #9cc0ec;   // soft scholarly blue
+$hairline:    #2a2c34;
+$card-bg:     #1b1d24;
+$highlight-text: #14151a; // dark text on the yellow highlight
+
+$body-bg:           $paper;
+$body-color:        $ink;
+$link-color:        $accent-2;
+$link-hover-color:  $ink;
+$border-color:      $hairline;
+$navbar-bg:         $paper;
+$navbar-fg:         $ink;
+$code-color:        #e8a06b;
+$code-bg:           rgba($accent, 0.12);
+$blockquote-border-color: $accent;
